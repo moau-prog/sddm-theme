@@ -1,0 +1,31 @@
+# Backup files
+*.backup
+*.backup.*
+*~
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.qmlc
+*.jsc
+
+# User-specific config (if someone wants to test locally)
+local-test/
+test-config/
