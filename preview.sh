@@ -16,40 +16,18 @@ if [ ! -d "$THEME_DIR" ]; then
     exit 1
 fi
 
-# Check if sddm-greeter exists
-if ! command -v sddm-greeter-qt6 &> /dev/null && ! command -v sddm-greeter &> /dev/null; then
-    echo "Error: sddm-greeter not found"
-    echo "Please install SDDM first"
+# The theme requires the Qt 6 greeter selected by metadata.desktop.
+if ! command -v sddm-greeter-qt6 &> /dev/null; then
+    echo "Error: the SDDM Qt 6 greeter (sddm-greeter-qt6) was not found"
+    echo "Install the Qt 6 greeter and the theme's Qt 6 QML modules first."
     exit 1
 fi
 
-# Create temporary config file for preview
-TEMP_CONF=$(mktemp)
-cat > "$TEMP_CONF" <<EOF
-[Theme]
-Current=sddm-theme
-ThemeDir=$THEME_DIR
-
-[General]
-InputMethod=
-EOF
-
 echo "Starting theme preview..."
-echo "Press Ctrl+Alt+F2 (or Ctrl+C in terminal) to exit preview"
+echo "Press Ctrl+C in the terminal to exit preview"
 echo ""
 echo "Note: This is a preview only - your system remains unchanged"
 echo ""
-sleep 2
-
-# Try Qt6 version first, fallback to regular version
-if command -v sddm-greeter-qt6 &> /dev/null; then
-    sddm-greeter-qt6 --test-mode --theme "$THEME_DIR"
-elif command -v sddm-greeter &> /dev/null; then
-    sddm-greeter --test-mode --theme "$THEME_DIR"
-fi
-
-# Cleanup
-rm -f "$TEMP_CONF"
-
-echo ""
-echo "Preview closed."
+# Match SDDM's default input method while respecting an explicit override.
+export QT_IM_MODULE="${QT_IM_MODULE-qtvirtualkeyboard}"
+exec sddm-greeter-qt6 --test-mode --theme "$THEME_DIR"

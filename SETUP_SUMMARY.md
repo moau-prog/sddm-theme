@@ -44,14 +44,21 @@ Referenced in: Main.qml (line ~304)
 
 ## Configuration
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:9af00a86c2ed74684482ed517b838634fc084b024bb7bf3d31d8e8b5dc4b80de -->
+
 ### Current Settings (Themes/theme.conf)
-- Resolution: 1920x1080
+- Resolution: display size by default; configurable in Themes/theme.conf
 - Font: Cinzel
 - Header: "FRIEREN\nBeyond Journey's End"
 - Background: Backgrounds/frieren.jpg
 - Form Position: left
 - Partial Blur: enabled
 - ForceLastUser: false (username field starts empty)
+
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Preview & Installation
 

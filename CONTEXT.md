@@ -15,12 +15,19 @@ Use this file to reference project info without re-explaining in chat.
 - install.sh - Installation script
 - README.md - Documentation
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:5893648206661765871c552c4edfb04d78c08be536dc95134f0b4af66896b586 -->
+
 ## Current Config
 - Background: Frieren image
-- Resolution: 1920x1080
+- Resolution: display size by default; configurable in Themes/theme.conf
 - Font: Cinzel
 - Header: "FRIEREN\nBeyond Journey's End"
 - ForceLastUser: false (empty username field)
+
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Protection
 - GPL-3.0 License
