@@ -36,6 +36,30 @@ if ! command -v sddm-greeter-qt6 &> /dev/null; then
     exit 1
 fi
 
+# Test the theme before changing the active login screen. Some distributions
+# do not provide an offscreen Qt platform, so only confirmed errors are fatal.
+if command -v timeout &> /dev/null && CHECK_LOG=$(mktemp); then
+    echo "Checking the theme with the Qt 6 greeter..."
+    CHECK_STATUS=0
+    QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QT_IM_MODULE= \
+        timeout 5s sddm-greeter-qt6 --test-mode --theme "$SCRIPT_DIR" > "$CHECK_LOG" 2>&1 || CHECK_STATUS=$?
+
+    if grep -Eq 'module ".*" is not installed|module .*plugin.*(not found|cannot be loaded)|Fallback to embedded theme|\.svg: Unsupported image format' "$CHECK_LOG"; then
+        echo "Error: the theme could not load with the installed Qt 6 modules or plugins:"
+        cat "$CHECK_LOG"
+        rm "$CHECK_LOG"
+        echo "Install the missing dependencies listed in README.md and try again."
+        exit 1
+    fi
+
+    if [ "$CHECK_STATUS" -ne 124 ] || ! grep -q 'Adding view for' "$CHECK_LOG"; then
+        echo "Warning: could not verify the theme offscreen. Run ./preview.sh before restarting SDDM."
+    fi
+    rm "$CHECK_LOG"
+else
+    echo "Warning: could not run the offscreen dependency check. Run ./preview.sh before restarting SDDM."
+fi
+
 # Backup existing theme if it exists
 if [ -d "$THEME_DIR" ]; then
     echo "Backing up existing theme..."
