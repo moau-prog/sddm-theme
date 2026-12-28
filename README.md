@@ -27,11 +27,31 @@ Licensed under [GPL-3.0-or-later](LICENSE)
 - Easy installation script
 - Fully customizable configuration
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:59603cb013014c960af35d0abdd13423b3704183ec726ddd9d1ebbb2440d930c -->
+
 ## Requirements
 
-- SDDM (Simple Desktop Display Manager)
-- Qt6
-- Linux system (Arch, Fedora, Ubuntu, etc.)
+- Linux with SDDM 0.21 or newer (or a distribution backport with Qt 6 theme selection) and its Qt 6 greeter (`sddm-greeter-qt6`).
+- Qt 6 with the Qt Quick, Controls, Layouts, Effects, Multimedia and Virtual Keyboard QML modules, plus the Qt SVG image and Virtual Keyboard input plugins. The Effects module requires Qt 6.5 or newer.
+- A working SDDM setup. Package names vary by distribution.
+
+For Ubuntu 26.04, install the dependencies with:
+
+```bash
+sudo apt install sddm qml6-module-qtquick qml6-module-qtquick-controls \
+  qml6-module-qtquick-layouts qml6-module-qtquick-effects \
+  qml6-module-qtmultimedia qml6-module-qtquick-virtualkeyboard \
+  qml6-module-qtquick-templates qml6-module-qtquick-window \
+  qml6-module-qtqml-workerscript qt6-svg-plugins qt6-virtualkeyboard-plugin
+```
+
+On other distributions, install the equivalent Qt 6 packages from your distribution. A Qt 5-only greeter cannot run this theme.
+
+To test the theme in a desktop session without changing the active login screen, run `./preview.sh`. Close the preview with Ctrl+C in the terminal. To use the virtual keyboard, turn it on and then focus a text field. SDDM must also be configured to use the `qtvirtualkeyboard` input method.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Installation
 

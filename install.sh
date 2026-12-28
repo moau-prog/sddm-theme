@@ -29,6 +29,13 @@ if ! command -v sddm &> /dev/null; then
     exit 1
 fi
 
+# SDDM selects the Qt 6 greeter for themes with QtVersion=6.
+if ! command -v sddm-greeter-qt6 &> /dev/null; then
+    echo "Error: the SDDM Qt 6 greeter (sddm-greeter-qt6) is not installed"
+    echo "Install the Qt 6 greeter and the theme's Qt 6 QML modules before continuing."
+    exit 1
+fi
+
 # Backup existing theme if it exists
 if [ -d "$THEME_DIR" ]; then
     echo "Backing up existing theme..."
